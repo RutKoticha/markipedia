@@ -11,13 +11,15 @@ const handleError = (
   next: NextFunction
 ) => {
   if (err instanceof BaseError && err.isOperational) {
-    return ResponseHandler.error(res, err.serialize());
+    return ResponseHandler.error(res, err, req);
   }
 
   logger.error(`An unexpected error occurred: ${err.message}`, err);
 
-  const internalError = new InternalServerError();
-  return ResponseHandler.error(res, internalError);
+  const internalError = new InternalServerError(
+    "An unexpected internal server error occurred."
+  );
+  return ResponseHandler.error(res, internalError, req);
 };
 
 export default handleError;

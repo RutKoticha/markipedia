@@ -1,7 +1,6 @@
 import { Schema, Document, Model } from "mongoose";
 import { Types } from "mongoose";
 
-// Base interface that all models will extend
 export interface IBaseDocument extends Document {
   _id: Types.ObjectId;
   createdAt: Date;
@@ -10,9 +9,8 @@ export interface IBaseDocument extends Document {
   isDeleted: boolean;
 }
 
-// Base schema configuration
 const baseSchemaOptions = {
-  timestamps: true, // Automatically adds createdAt and updatedAt
+  timestamps: true,
   toJSON: {
     virtuals: true,
     transform: function (doc: any, ret: any) {
@@ -33,7 +31,6 @@ const baseSchemaOptions = {
   },
 };
 
-// Base schema with common fields
 export const createBaseSchema = <T extends IBaseDocument>(
   schemaDefinition: any,
   options: any = {}
@@ -57,14 +54,12 @@ export const createBaseSchema = <T extends IBaseDocument>(
     }
   );
 
-  // Add soft delete functionality
   schema.pre(/^find/, function (this: any) {
     if (!this.getQuery().includeDeleted) {
       this.where({ isDeleted: { $ne: true } });
     }
   });
 
-  // Add instance methods
   schema.methods.softDelete = function (this: T) {
     this.isDeleted = true;
     this.deletedAt = new Date();
@@ -80,7 +75,6 @@ export const createBaseSchema = <T extends IBaseDocument>(
   return schema;
 };
 
-// Base static methods interface
 export interface IBaseModel<T extends IBaseDocument> extends Model<T> {
   findWithDeleted(): any;
   findDeleted(): any;

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Article - Markipedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for Markdown preview -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .editor-pane, .preview-pane { height: calc(100vh - 120px); }
+        .preview-pane .prose { max-width: 100%; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex flex-col h-screen">
+        <!-- Header -->
+        <header class="flex-shrink-0 bg-white border-b border-gray-200">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center py-4">
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">Markipedia</a>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-600 hover:text-gray-900">Save Draft</button>
+                        <button class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-500 transition duration-300">Publish</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Editor and Previewer -->
+        <main class="flex-grow container mx-auto px-4 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+                <!-- Markdown Editor -->
+                <div class="editor-pane">
+                    <input type="text" placeholder="Article Title..." id="article-title" class="w-full p-3 text-2xl font-bold bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4">
+                    <textarea id="markdown-editor" class="w-full h-[calc(100%-60px)] p-4 bg-white border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm" placeholder="Write your article in Markdown..."></textarea>
+                </div>
+                <!-- Live Preview -->
+                <div class="preview-pane bg-white p-4 border border-gray-200 rounded-lg overflow-y-auto">
+                    <div id="title-preview" class="prose lg:prose-xl mb-4"><h1>Article Title...</h1></div>
+                    <div id="content-preview" class="prose lg:prose-xl"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const editor = document.getElementById('markdown-editor');
+        const contentPreview = document.getElementById('content-preview');
+        const titleInput = document.getElementById('article-title');
+        const titlePreview = document.getElementById('title-preview');
+
+        // Initial content for demonstration
+        const initialMarkdown = `## Start Writing\n\nThis is a live preview of your Markdown content. Here are some examples:\n\n* Use asterisks for lists.\n* **Bold text** with double asterisks.\n* *Italicize text* with single asterisks.\n\n> Blockquotes are great for highlighting text.\n\n\`\`\`javascript\n// Code blocks are supported too!\nconsole.log('Hello, Markipedia!');\n\`\`\``;
+        editor.value = initialMarkdown;
+
+        function updatePreview() {
+            contentPreview.innerHTML = marked.parse(editor.value);
+        }
+
+        function updateTitlePreview() {
+            titlePreview.innerHTML = `<h1>${titleInput.value || 'Article Title...'}</h1>`;
+        }
+
+        editor.addEventListener('input', updatePreview);
+        titleInput.addEventListener('input', updateTitlePreview);
+
+        // Initial render
+        updatePreview();
+        updateTitlePreview();
+    </script>
+</body>
+</html>

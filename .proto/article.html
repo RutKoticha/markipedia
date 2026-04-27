@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - Markipedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .theme-light { --bg-color: #f8fafc; --text-color: #111827; --meta-color: #6b7280; --border-color: #e5e7eb; --prose-links: #2563eb; }
+        .theme-dark { --bg-color: #1f2937; --text-color: #f9fafb; --meta-color: #9ca3af; --border-color: #374151; --prose-links: #60a5fa; }
+        .theme-amoled { --bg-color: #000000; --text-color: #e5e7eb; --meta-color: #9ca3af; --border-color: #1f2937; --prose-links: #60a5fa; }
+        .theme-sepia { --bg-color: #f1e7d0; --text-color: #433422; --meta-color: #8f7a66; --border-color: #dcd1b8; --prose-links: #8f5d2b; }
+        .theme-book { --bg-color: #fdf6e3; --text-color: #3e3221; --meta-color: #795548; --border-color: #e9e0cf; font-family: 'Lora', serif; --prose-links: #8f5d2b;}
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .prose { color: var(--text-color); }
+        .prose h1, .prose h2, .prose h3 { color: var(--text-color); }
+        .prose a { color: var(--prose-links); }
+        .prose strong { color: var(--text-color); }
+        .prose blockquote { border-left-color: var(--border-color); color: var(--meta-color); }
+        .meta-text { color: var(--meta-color); }
+        .border-color { border-color: var(--border-color); }
+        .button-bg { background-color: var(--bg-color); }
+        .button-border { border-color: var(--border-color); }
+        .button-text { color: var(--meta-color); }
+        .button-active { background-color: var(--text-color) !important; color: var(--bg-color) !important; }
+    </style>
+</head>
+<body class="theme-light">
+    <!-- Header -->
+    <header class="sticky top-0 z-10 backdrop-blur-md bg-opacity-80 border-b border-color" style="background-color: rgba(var(--bg-color-rgb), 0.8);">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="text-2xl font-bold">Markipedia</a>
+                <!-- Nav items will go here -->
+                <a href="login.html" class="font-semibold button-text hover:text-gray-900 dark:hover:text-white transition-colors">Login</a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Article -->
+    <main class="container mx-auto px-4 py-12">
+        <article class="max-w-3xl mx-auto">
+            <!-- Article Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4">The Principles of Swiss Design</h1>
+                <div class="flex items-center meta-text">
+                    <img class="w-10 h-10 rounded-full mr-3" src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Author Avatar">
+                    <div>
+                        <span>By <Link to="/profile" class="hover:underline">Alex Doe</Link></span>
+                        <span class="mx-2">&middot;</span>
+                        <span>Published on October 26, 2023</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Article Content (Markdown Rendered) -->
+            <p>Swiss Design, also known as the International Typographic Style, is a design philosophy that emerged in Switzerland in the 1940s and 50s. It's renowned for its focus on cleanliness, readability, and objectivity. This style has had a profound impact on graphic design, influencing everything from web design to corporate branding.</p>
+            
+            <h2>Key Characteristics</h2>
+            <p>The style is characterized by several distinct features:</p>
+            <ul>
+                <li><strong>Asymmetric layouts:</strong> Built on a mathematically constructed grid.</li>
+                <li><strong>Sans-serif typography:</strong> Fonts like Akzidenz-Grotesk and later Helvetica were staples.</li>
+                <li><strong>Objective photography:</strong> A preference for clear, factual images over illustrative ones.</li>
+            </ul>
+            
+            <blockquote>
+                "The grid is an organizational system that puts all the graphic elements in a logical, coherent order. A well-designed grid is a flexible and versatile tool for the designer." - Josef Müller-Brockmann
+            </blockquote>
+
+            <h3>The Grid System</h3>
+            <p>At the heart of Swiss Design is the grid system. It provides a rigid framework for organizing content, ensuring consistency and visual harmony. This structured approach helps in creating layouts that are easy to navigate and understand.</p>
+            <p>While some might view the grid as restrictive, proponents argue that it liberates creativity by handling the basic structure, allowing designers to focus on the more nuanced aspects of communication.</p>
+        </article>
+
+        <!-- Comments Section -->
+        <section class="max-w-3xl mx-auto mt-16">
+            <div class="border-t border-color pt-8">
+                <h2 class="text-2xl font-bold mb-6">Comments (3)</h2>
+                <div class="space-y-6">
+                    <!-- Comment -->
+                    <div class="flex items-start space-x-4">
+                        <img class="w-10 h-10 rounded-full" src="https://i.pravatar.cc/150?u=a042581f4e29026704e" alt="Avatar">
+                        <div class="flex-1">
+                            <p class="font-semibold">Jane Smith <span class="text-sm font-normal meta-text ml-2">2 days ago</span></p>
+                            <p>Great article! The explanation of the grid system is very clear.</p>
+                        </div>
+                    </div>
+                    <!-- Comment -->
+                    <div class="flex items-start space-x-4">
+                        <img class="w-10 h-10 rounded-full" src="https://i.pravatar.cc/150?u=a042581f4e29026704f" alt="Avatar">
+                        <div class="flex-1">
+                            <p class="font-semibold">John Appleseed <span class="text-sm font-normal meta-text ml-2">1 day ago</span></p>
+                            <p>I've always admired Swiss Design. This is a perfect summary.</p>
+                        </div>
+                    </div>
+                    <!-- Add Comment Form -->
+                    <div class="flex items-start space-x-4 pt-4">
+                        <img class="w-10 h-10 rounded-full" src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Avatar">
+                        <div class="flex-1">
+                            <textarea rows="3" placeholder="Add your comment..." class="w-full p-3 rounded-lg border-2 border-color focus:ring-2 focus:ring-blue-500 focus:outline-none bg-transparent"></textarea>
+                            <button class="mt-2 bg-gray-800 text-white font-semibold py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-300">Post Comment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Theme Switcher -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <div class="flex flex-col space-y-1 p-1 rounded-lg button-bg border button-border shadow-lg">
+            <button onclick="setTheme('light')" class="theme-btn light w-10 h-10 rounded-md flex items-center justify-center button-text hover:bg-gray-200 dark:hover:bg-gray-700" title="Light"> L </button>
+            <button onclick="setTheme('dark')" class="theme-btn dark w-10 h-10 rounded-md flex items-center justify-center button-text hover:bg-gray-200 dark:hover:bg-gray-700" title="Dark"> D </button>
+            <button onclick="setTheme('amoled')" class="theme-btn amoled w-10 h-10 rounded-md flex items-center justify-center button-text hover:bg-gray-200 dark:hover:bg-gray-700" title="Amoled"> A </button>
+            <button onclick="setTheme('sepia')" class="theme-btn sepia w-10 h-10 rounded-md flex items-center justify-center button-text hover:bg-gray-200 dark:hover:bg-gray-700" title="Sepia"> S </button>
+            <button onclick="setTheme('book')" class="theme-btn book w-10 h-10 rounded-md flex items-center justify-center button-text hover:bg-gray-200 dark:hover:bg-gray-700" title="Book"> B </button>
+        </div>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.body.className = 'theme-' + theme;
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('button-active'));
+            document.querySelector('.theme-btn.' + theme).classList.add('button-active');
+        }
+        // Set initial active button
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialTheme = document.body.className.split('-')[1] || 'light';
+            document.querySelector('.theme-btn.' + initialTheme).classList.add('button-active');
+        });
+    </script>
+</body>
+</html>

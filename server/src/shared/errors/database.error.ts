@@ -1,6 +1,6 @@
-import { isProduction } from "../config/config";
 import { BaseError } from "./base.error";
 import { ErrorCodes } from "../constants/error-codes.enum";
+import { config } from "../config/config";
 
 export class DatabaseError extends BaseError {
   statusCode = 500;
@@ -16,7 +16,7 @@ export class DatabaseError extends BaseError {
       isOperational: this.isOperational,
     };
 
-    if (!isProduction() && this.query) {
+    if (!config.isProduction() && this.query) {
       details.query = this.query;
     }
 
